@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D´Rocha Creativa | Agencia de marketing</title>
+<title>D’Rocha Creativa | Agencia de marketing</title>
+<link rel="icon" href="logo.png">
 <meta name="description" content="Creamos estrategias que impulsan tu marca.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--noche:#0e1533;--indigo:#2e2c70;--naranja:#f47c4f;--texto:#fff;--suave:#c3c6e0;--linea:#ffffff26;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:400 1rem/1.6 Inter,system-ui,sans-serif;background:var(--noche);color:var(--texto)}
+body{font:400 1rem/1.6 Jost,system-ui,sans-serif;background:var(--noche);color:var(--texto)}
 a{color:inherit;text-decoration:none}
 .lado{padding-inline:max(1.25rem,(100% - 72rem)/2)}
 .portada{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 100% 100%,#f47c4fee,transparent 45%),radial-gradient(circle at 0 0,#3b378f,transparent 45%),var(--noche)}
 nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1.2rem;border-bottom:1px solid var(--linea)}
-nav strong,h1,h2{font-family:'Space Grotesk',system-ui,sans-serif}
+nav strong,h1,h2{font-family:Jost,system-ui,sans-serif}
 nav strong{font-size:1.25rem}
 .menu{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center}
-.pill,.boton{display:inline-block;padding:.6rem 1.3rem;border-radius:99px;border:1px solid var(--linea);background:#ffffff1a;color:#fff;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer}
+.pill,.boton{display:inline-block;padding:.6rem 1.3rem;border-radius:99px;border:1px solid var(--linea);background:#ffffff1a;color:#fff;font:600 .95rem Jost,system-ui,sans-serif;cursor:pointer}
 .naranja,.boton{background:var(--naranja);color:var(--noche);box-shadow:0 0 1.2rem #f47c4f88}
 .hero{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1rem;padding-block:2rem}
 .tipo{color:var(--suave);text-transform:uppercase;font-size:1.15rem}
@@ -40,31 +41,44 @@ input,textarea{font:inherit;color:#fff;background:#ffffff12;border:1px solid #ff
 footer{padding-block:2rem}
 .trampa{position:absolute;left:-9999px}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.menu{gap:1rem;font-size:.9rem}}
+.hero{display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1 span{display:inline-block}
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+.logo{width:min(11rem,50vw);-webkit-mask-image:none;mask-image:none}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin:1.5rem 0;text-decoration:underline}
+.botones{display:grid;gap:.8rem;width:min(24rem,100%)}
+/* Estilo de la tarjeta digital */
+:root{--noche:#f2eeee;--texto:#26184a;--suave:#4d446b;--linea:#8a2be233;--morado:#4a0fb0;--degradado:linear-gradient(90deg,#ae10d8,#6a11f5 55%,#0564ff);color-scheme:light}
+.portada{background:radial-gradient(circle at 100% 0,#0564ff33,transparent 35%),radial-gradient(circle at 0 100%,#ae10d82e,transparent 40%),#f2eeee}
+.hero{display:grid;text-align:left;justify-content:stretch}
+h1,h2,h3,nav strong,.lema{color:var(--morado)}
+h1 span{display:block;background:var(--degradado);-webkit-background-clip:text;background-clip:text}
+.pill,.naranja,.boton{background:var(--degradado);color:#fff;border:0;box-shadow:0 8px 20px #6a11f540;font-weight:500}
+.logo{width:min(30rem,100%);justify-self:center;max-width:22rem}
+.tarjetas div{background:#fff;border-radius:1.5rem;box-shadow:0 8px 24px #6a11f51f}
+input,textarea{color:var(--texto);background:#fff;border-color:#8a6bc0;border-radius:1rem}
+:focus-visible{outline-color:#6a11f5}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="portada">
-  <nav class="lado"><strong>D´Rocha Creativa</strong><div class="menu"><a href="#servicios">Servicios</a><a href="#casos">Casos de Éxito</a><a href="#nosotros">Nosotros</a><a class="pill naranja" href="#contacto">Contacto</a></div></nav>
+  <nav class="lado"><strong style="display:flex;align-items:center;gap:.5rem"><img src="logo.png" alt="" width="36">D’Rocha Creativa</strong><div class="menu"><a href="#servicios">Servicios</a><a href="#casos">Casos de Éxito</a><a href="#nosotros">Nosotros</a><a class="pill naranja" href="#contacto">Contacto</a></div></nav>
   <div class="hero lado">
     <div>
       <p class="tipo">Agencia de marketing</p>
-      <h1>D´Rocha <span>Creativa</span></h1>
+      <h1>D’Rocha <span>Creativa</span></h1>
       <p class="lema">Creamos estrategias que impulsan tu marca</p>
       <p>Innovación digital · Branding · Contenido · Estrategia</p>
     </div>
-    <img src="mascota.jpg" alt="Mascota astronauta de D´Rocha Creativa con un lápiz y un cohete">
+    <img class="logo" src="logo.png" alt="Logo de D’Rocha Creativa">
   </div>
   <div class="pie lado"><span>Estrategias digitales 360° · Soluciones creativas para marcas audaces</span><a class="pill" href="#casos">Explorar proyectos →</a></div>
 </header>
 <main>
-<section class="lado" id="servicios"><h2>Servicios</h2><div class="tarjetas">
-  <div><h3>Innovación digital</h3><p>Páginas web y campañas para llegar a tu público.</p></div>
-  <div><h3>Branding</h3><p>Identidad visual y voz para tu marca.</p></div>
-  <div><h3>Contenido</h3><p>Diseño y publicaciones para tus redes.</p></div>
-  <div><h3>Estrategia</h3><p>Un plan con objetivos claros y medibles.</p></div>
-</div></section>
+<section class="lado" id="servicios"><h2>Servicios</h2><div class="tarjetas"><div><h3>Branding</h3></div><div><h3>Manejo de redes sociales</h3></div><div><h3>Fotografía de producto o servicio</h3></div><div><h3>Diseño web</h3></div><div><h3>Email marketing</h3></div><div><h3>Video promocional o corporativo</h3></div></div></section>
 <section class="lado" id="casos"><h2>Casos de Éxito</h2><p>Muy pronto compartiremos nuestros proyectos.</p></section>
-<section class="lado" id="nosotros"><h2>Nosotros</h2><p>Somos una agencia de marketing que crea soluciones para marcas audaces.</p></section>
+<section class="lado" id="nosotros"><h2>Nosotros</h2><p>Nos especializamos en la gestión profesional de redes sociales y la creación de contenido estratégico. Combinamos creatividad, innovación y estrategia para transformar tus ideas en una presencia digital profesional.</p></section>
 <section class="lado" id="contacto"><h2>Contacto</h2>
 <form id="formulario">
     <label>Nombre<input name="nombre" required maxlength="80" autocomplete="name"></label>
@@ -78,7 +92,7 @@ footer{padding-block:2rem}
   </form>
 </section>
 </main>
-<footer class="lado">© 2026 D´Rocha Creativa</footer>
+<footer class="lado">© 2026 D’Rocha Creativa · <a href="https://wa.me/524497527847">WhatsApp</a> · <a href="https://www.instagram.com/drochacreativa/">Instagram</a> · <a href="https://www.facebook.com/drochacreativa">Facebook</a> · <a href="mailto:derochacreativa@gmail.com">Correo</a></footer>
 <script>
 // Pega aquí la URL de tu aplicación web de Apps Script
 const URL_SCRIPT = 'PEGA_AQUI_TU_URL';
