@@ -5,27 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impulsa | Marketing digital para negocios locales</title>
 <meta name="description" content="Publicidad, redes sociales y páginas web para negocios locales.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#fff;--texto:#14213d;--azul:#2541b2;--amarillo:#ffd23f;--linea:#d8ddea}
+:root{--fondo:#000;--texto:#f5f5f5;--gris:#a3a3a3;--linea:#2a2a2a;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{font:400 1.05rem/1.6 'Bricolage Grotesque',system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
-section,header,footer{padding:3.5rem max(1.25rem,(100% - 68rem)/2)}
-header{background:var(--azul);color:#fff}
-nav{display:flex;justify-content:space-between;margin-bottom:4rem;font-weight:800}
-a{color:inherit}
-h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1;max-width:15ch;margin-bottom:1.5rem}
-h2{font-size:2rem;line-height:1.1;margin-bottom:1.5rem}
-p{max-width:60ch}
-.boton{display:inline-block;margin-top:2rem;padding:.9rem 1.6rem;background:var(--amarillo);color:var(--texto);border:0;font-family:inherit;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
-.servicio{display:grid;grid-template-columns:1fr 2fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--linea)}
-#contacto{background:#f2f4fa}
-form{display:grid;gap:1rem;max-width:32rem}
-label{display:grid;gap:.3rem}
-input,textarea{font:inherit;padding:.7rem;border:1px solid #8b93a8;width:100%}
-:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+html{scroll-behavior:smooth}
+body{font:300 1.05rem/1.7 Jost,system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+section,header,footer{padding:6rem max(1.5rem,(100% - 60rem)/2)}
+section,footer{border-top:1px solid var(--linea)}
+header{padding-top:2rem;padding-bottom:8rem}
+nav{display:flex;justify-content:space-between;margin-bottom:8rem}
+nav span{font:1.3rem Marcellus,Georgia,serif}
+a{color:inherit;text-underline-offset:.3em}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,6vw,4.5rem);max-width:16ch;margin-bottom:2rem}
+h2{font-size:2rem;margin-bottom:3rem}
+h3{font-size:1.3rem}
+p{max-width:55ch;color:var(--gris)}
+.boton{display:inline-block;justify-self:start;margin-top:3rem;padding:.9rem 2.2rem;background:transparent;color:var(--texto);border:1px solid var(--texto);font-family:inherit;font-size:1rem;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.boton:hover{background:var(--texto);color:var(--fondo)}
+.servicio{display:grid;grid-template-columns:1fr 2fr;gap:1rem;padding:2rem 0;border-top:1px solid var(--linea)}
+form{display:grid;gap:2rem;max-width:32rem}
+label{display:grid;color:var(--gris)}
+input,textarea{font:inherit;color:var(--texto);background:transparent;padding:.5rem 0;border:0;border-bottom:1px solid #666;border-radius:0;width:100%}
+input[type=checkbox]{accent-color:#fff}
+:focus-visible{outline:1px solid var(--texto);outline-offset:4px}
+footer{padding-top:2rem;padding-bottom:2rem;color:var(--gris)}
 .trampa{position:absolute;left:-9999px}
-@media(max-width:600px){.servicio{grid-template-columns:1fr}}
+@media(max-width:600px){.servicio{grid-template-columns:1fr}nav{margin-bottom:5rem}section{padding-top:4rem;padding-bottom:4rem}}
 </style>
 </head>
 <body>
@@ -51,7 +58,7 @@ input,textarea{font:inherit;padding:.7rem;border:1px solid #8b93a8;width:100%}
     <label>¿Qué necesitas?<textarea name="mensaje" rows="4" required maxlength="1000"></textarea></label>
     <input class="trampa" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" required style="width:auto">Acepto que me contacten con estos datos.</label>
-    <button class="boton" style="margin:0">Enviar mensaje</button>
+    <button class="boton" style="margin-top:0">Enviar mensaje</button>
     <p id="estado" role="status"></p>
   </form>
 </section>
