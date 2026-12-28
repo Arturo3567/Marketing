@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulsa | Marketing digital para negocios locales</title>
+<meta name="description" content="Publicidad, redes sociales y páginas web para negocios locales.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#fff;--texto:#14213d;--azul:#2541b2;--amarillo:#ffd23f;--linea:#d8ddea}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.05rem/1.6 'Bricolage Grotesque',system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+section,header,footer{padding:3.5rem max(1.25rem,(100% - 68rem)/2)}
+header{background:var(--azul);color:#fff}
+nav{display:flex;justify-content:space-between;margin-bottom:4rem;font-weight:800}
+a{color:inherit}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1;max-width:15ch;margin-bottom:1.5rem}
+h2{font-size:2rem;line-height:1.1;margin-bottom:1.5rem}
+p{max-width:60ch}
+.boton{display:inline-block;margin-top:2rem;padding:.9rem 1.6rem;background:var(--amarillo);color:var(--texto);border:0;font-family:inherit;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
+.servicio{display:grid;grid-template-columns:1fr 2fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--linea)}
+#contacto{background:#f2f4fa}
+form{display:grid;gap:1rem;max-width:32rem}
+label{display:grid;gap:.3rem}
+input,textarea{font:inherit;padding:.7rem;border:1px solid #8b93a8;width:100%}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+.trampa{position:absolute;left:-9999px}
+@media(max-width:600px){.servicio{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <nav><span>Impulsa</span><a href="#contacto">Contacto</a></nav>
+  <h1>Que tus próximos clientes te encuentren</h1>
+  <p>Hacemos publicidad, redes sociales y páginas web para negocios locales que quieren vender más.</p>
+  <a class="boton" href="#contacto">Pedir diagnóstico gratis</a>
+</header>
+<main>
+<section>
+  <h2>Servicios</h2>
+  <div class="servicio"><h3>Publicidad digital</h3><p>Campañas en Google y Meta con un presupuesto claro y un reporte mensual.</p></div>
+  <div class="servicio"><h3>Redes sociales</h3><p>Calendario, diseño y publicación de contenido para tu marca.</p></div>
+  <div class="servicio"><h3>Páginas web</h3><p>Sitios rápidos, adaptados a celular y pensados para recibir contactos.</p></div>
+</section>
+<section id="contacto">
+  <h2>Cuéntanos de tu negocio</h2>
+  <form id="formulario">
+    <label>Nombre<input name="nombre" required maxlength="80" autocomplete="name"></label>
+    <label>Correo<input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Teléfono (opcional)<input name="telefono" type="tel" maxlength="30" autocomplete="tel"></label>
+    <label>¿Qué necesitas?<textarea name="mensaje" rows="4" required maxlength="1000"></textarea></label>
+    <input class="trampa" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" required style="width:auto">Acepto que me contacten con estos datos.</label>
+    <button class="boton" style="margin:0">Enviar mensaje</button>
+    <p id="estado" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>© 2026 Impulsa</footer>
+<script>
+// Pega aquí la URL de tu aplicación web de Apps Script
+const URL_SCRIPT = 'PEGA_AQUI_TU_URL';
+
+const formulario = document.getElementById('formulario');
+const estado = document.getElementById('estado');
+
+formulario.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const boton = formulario.querySelector('button');
+  boton.disabled = true;
+  estado.textContent = 'Enviando…';
+  try {
+    const res = await fetch(URL_SCRIPT, {
+      method: 'POST',
+      body: new URLSearchParams(new FormData(formulario))
+    });
+    const datos = await res.json();
+    if (!datos.ok) throw new Error();
+    formulario.reset();
+    estado.textContent = 'Mensaje enviado. Te contactaremos pronto.';
+  } catch {
+    estado.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.';
+  } finally {
+    boton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
