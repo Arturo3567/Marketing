@@ -3,55 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impulsa | Marketing digital para negocios locales</title>
-<meta name="description" content="Publicidad, redes sociales y páginas web para negocios locales.">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Marcellus&display=swap" rel="stylesheet">
+<title>D´Rocha Creativa | Agencia de marketing</title>
+<meta name="description" content="Creamos estrategias que impulsan tu marca.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#000;--texto:#f5f5f5;--gris:#a3a3a3;--linea:#2a2a2a;color-scheme:dark}
+:root{--noche:#0e1533;--indigo:#2e2c70;--naranja:#f47c4f;--texto:#fff;--suave:#c3c6e0;--linea:#ffffff26;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:300 1.05rem/1.7 Jost,system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
-section,header,footer{padding:6rem max(1.5rem,(100% - 60rem)/2)}
-section,footer{border-top:1px solid var(--linea)}
-header{padding-top:2rem;padding-bottom:8rem}
-nav{display:flex;justify-content:space-between;margin-bottom:8rem}
-nav span{font:1.3rem Marcellus,Georgia,serif}
-a{color:inherit;text-underline-offset:.3em}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}
-h1{font-size:clamp(2.4rem,6vw,4.5rem);max-width:16ch;margin-bottom:2rem}
-h2{font-size:2rem;margin-bottom:3rem}
-h3{font-size:1.3rem}
-p{max-width:55ch;color:var(--gris)}
-.boton{display:inline-block;justify-self:start;margin-top:3rem;padding:.9rem 2.2rem;background:transparent;color:var(--texto);border:1px solid var(--texto);font-family:inherit;font-size:1rem;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.boton:hover{background:var(--texto);color:var(--fondo)}
-.servicio{display:grid;grid-template-columns:1fr 2fr;gap:1rem;padding:2rem 0;border-top:1px solid var(--linea)}
-form{display:grid;gap:2rem;max-width:32rem}
-label{display:grid;color:var(--gris)}
-input,textarea{font:inherit;color:var(--texto);background:transparent;padding:.5rem 0;border:0;border-bottom:1px solid #666;border-radius:0;width:100%}
-input[type=checkbox]{accent-color:#fff}
-:focus-visible{outline:1px solid var(--texto);outline-offset:4px}
-footer{padding-top:2rem;padding-bottom:2rem;color:var(--gris)}
+body{font:400 1rem/1.6 Inter,system-ui,sans-serif;background:var(--noche);color:var(--texto)}
+a{color:inherit;text-decoration:none}
+.lado{padding-inline:max(1.25rem,(100% - 72rem)/2)}
+.portada{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 100% 100%,#f47c4fee,transparent 45%),radial-gradient(circle at 0 0,#3b378f,transparent 45%),var(--noche)}
+nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1.2rem;border-bottom:1px solid var(--linea)}
+nav strong,h1,h2{font-family:'Space Grotesk',system-ui,sans-serif}
+nav strong{font-size:1.25rem}
+.menu{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center}
+.pill,.boton{display:inline-block;padding:.6rem 1.3rem;border-radius:99px;border:1px solid var(--linea);background:#ffffff1a;color:#fff;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer}
+.naranja,.boton{background:var(--naranja);color:var(--noche);box-shadow:0 0 1.2rem #f47c4f88}
+.hero{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1rem;padding-block:2rem}
+.tipo{color:var(--suave);text-transform:uppercase;font-size:1.15rem}
+h1{font-size:clamp(3rem,7.5vw,6.2rem);line-height:1;text-transform:uppercase;margin:.8rem 0 1.5rem}
+h1 span{display:block;width:max-content;background:linear-gradient(90deg,var(--naranja) 55%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{font-weight:600;font-size:1.2rem;text-transform:uppercase}
+.hero p+p,.pie,section p{color:var(--suave)}
+.hero img{width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.pie{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1.2rem;border-top:1px solid var(--linea)}
+section{padding-block:4.5rem;border-bottom:1px solid var(--linea)}
+h2{font-size:2rem;margin-bottom:1.5rem}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.tarjetas div{padding:1.5rem;border:1px solid var(--linea);border-radius:1rem;background:#2e2c7066}
+form{display:grid;gap:1rem;max-width:32rem}
+label{display:grid;gap:.3rem}
+input,textarea{font:inherit;color:#fff;background:#ffffff12;border:1px solid #ffffff55;border-radius:.6rem;padding:.7rem;width:100%}
+.boton{justify-self:start;border:0}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+footer{padding-block:2rem}
 .trampa{position:absolute;left:-9999px}
-@media(max-width:600px){.servicio{grid-template-columns:1fr}nav{margin-bottom:5rem}section{padding-top:4rem;padding-bottom:4rem}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.menu{gap:1rem;font-size:.9rem}}
 </style>
 </head>
 <body>
-<header>
-  <nav><span>Impulsa</span><a href="#contacto">Contacto</a></nav>
-  <h1>Que tus próximos clientes te encuentren</h1>
-  <p>Hacemos publicidad, redes sociales y páginas web para negocios locales que quieren vender más.</p>
-  <a class="boton" href="#contacto">Pedir diagnóstico gratis</a>
+<header class="portada">
+  <nav class="lado"><strong>D´Rocha Creativa</strong><div class="menu"><a href="#servicios">Servicios</a><a href="#casos">Casos de Éxito</a><a href="#nosotros">Nosotros</a><a class="pill naranja" href="#contacto">Contacto</a></div></nav>
+  <div class="hero lado">
+    <div>
+      <p class="tipo">Agencia de marketing</p>
+      <h1>D´Rocha <span>Creativa</span></h1>
+      <p class="lema">Creamos estrategias que impulsan tu marca</p>
+      <p>Innovación digital · Branding · Contenido · Estrategia</p>
+    </div>
+    <img src="mascota.jpg" alt="Mascota astronauta de D´Rocha Creativa con un lápiz y un cohete">
+  </div>
+  <div class="pie lado"><span>Estrategias digitales 360° · Soluciones creativas para marcas audaces</span><a class="pill" href="#casos">Explorar proyectos →</a></div>
 </header>
 <main>
-<section>
-  <h2>Servicios</h2>
-  <div class="servicio"><h3>Publicidad digital</h3><p>Campañas en Google y Meta con un presupuesto claro y un reporte mensual.</p></div>
-  <div class="servicio"><h3>Redes sociales</h3><p>Calendario, diseño y publicación de contenido para tu marca.</p></div>
-  <div class="servicio"><h3>Páginas web</h3><p>Sitios rápidos, adaptados a celular y pensados para recibir contactos.</p></div>
-</section>
-<section id="contacto">
-  <h2>Cuéntanos de tu negocio</h2>
-  <form id="formulario">
+<section class="lado" id="servicios"><h2>Servicios</h2><div class="tarjetas">
+  <div><h3>Innovación digital</h3><p>Páginas web y campañas para llegar a tu público.</p></div>
+  <div><h3>Branding</h3><p>Identidad visual y voz para tu marca.</p></div>
+  <div><h3>Contenido</h3><p>Diseño y publicaciones para tus redes.</p></div>
+  <div><h3>Estrategia</h3><p>Un plan con objetivos claros y medibles.</p></div>
+</div></section>
+<section class="lado" id="casos"><h2>Casos de Éxito</h2><p>Muy pronto compartiremos nuestros proyectos.</p></section>
+<section class="lado" id="nosotros"><h2>Nosotros</h2><p>Somos una agencia de marketing que crea soluciones para marcas audaces.</p></section>
+<section class="lado" id="contacto"><h2>Contacto</h2>
+<form id="formulario">
     <label>Nombre<input name="nombre" required maxlength="80" autocomplete="name"></label>
     <label>Correo<input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
     <label>Teléfono (opcional)<input name="telefono" type="tel" maxlength="30" autocomplete="tel"></label>
@@ -63,7 +78,7 @@ footer{padding-top:2rem;padding-bottom:2rem;color:var(--gris)}
   </form>
 </section>
 </main>
-<footer>© 2026 Impulsa</footer>
+<footer class="lado">© 2026 D´Rocha Creativa</footer>
 <script>
 // Pega aquí la URL de tu aplicación web de Apps Script
 const URL_SCRIPT = 'PEGA_AQUI_TU_URL';
