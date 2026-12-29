@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>D’Rocha Creativa | Agencia de marketing</title>
 <link rel="icon" href="logo.png">
 <meta name="description" content="Creamos estrategias que impulsan tu marca.">
@@ -59,6 +59,36 @@ h1 span{display:block;background:var(--degradado);-webkit-background-clip:text;b
 input,textarea{color:var(--texto);background:#fff;border-color:#8a6bc0;border-radius:1rem}
 :focus-visible{outline-color:#6a11f5}
 @media(max-width:800px){.hero{grid-template-columns:1fr}}
+/* Animaciones */
+.barra{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--degradado);transform-origin:left;transform:scaleX(0);z-index:9}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid #6a11f5;border-radius:50%;pointer-events:none;z-index:9;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s}
+.cursor.activo{width:64px;height:64px;margin:-32px;background:#6a11f522}
+.letra{display:inline-block;transform-origin:bottom;transition:transform .18s ease-out,color .18s;color:var(--morado)}
+.logo{animation:flotar 5s ease-in-out infinite;filter:drop-shadow(0 25px 30px #6a11f540)}
+@keyframes flotar{50%{translate:0 -18px;rotate:3deg}}
+.tipo,.lema,.hero p{animation:entrar .9s both}
+.lema{animation-delay:.2s}.lema+p{animation-delay:.35s}
+@keyframes entrar{from{opacity:0;translate:0 30px}}
+.cinta{overflow:hidden;white-space:nowrap;background:var(--degradado);color:#fff;padding:.9rem 0;font-size:1.3rem}
+.cinta div{display:inline-block;animation:correr 22s linear infinite}
+@keyframes correr{to{transform:translateX(-50%)}}
+.oculto{opacity:0;translate:0 50px}
+.ver{transition:opacity .8s,translate .8s,transform .2s}
+.pill,.boton{transition:scale .2s}.pill:hover,.boton:hover{scale:1.08}.pill:active,.boton:active{scale:.95}
+@media(max-width:800px){
+nav{justify-content:center}
+.menu{width:100%;justify-content:center;flex-wrap:nowrap;gap:.8rem;font-size:.85rem;white-space:nowrap}
+.menu .pill{display:none}
+.menu a{padding-block:.4rem}
+.portada{min-height:100svh}
+.hero{text-align:center}
+.hero .logo{order:-1;width:min(13rem,55vw)}
+h1{font-size:clamp(2.6rem,13vw,4.5rem)}
+.pie{justify-content:center;text-align:center}
+section{padding-block:3rem}
+.boton{justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cursor{display:none}}
 </style>
 </head>
 <body>
@@ -75,6 +105,7 @@ input,textarea{color:var(--texto);background:#fff;border-color:#8a6bc0;border-ra
   </div>
   <div class="pie lado"><span>Estrategias digitales 360° · Soluciones creativas para marcas audaces</span><a class="pill" href="#casos">Explorar proyectos →</a></div>
 </header>
+<div class="cinta" aria-hidden="true"><div>Branding ✦ Redes sociales ✦ Fotografía ✦ Diseño web ✦ Email marketing ✦ Video ✦ Branding ✦ Redes sociales ✦ Fotografía ✦ Diseño web ✦ Email marketing ✦ Video ✦ </div><div>Branding ✦ Redes sociales ✦ Fotografía ✦ Diseño web ✦ Email marketing ✦ Video ✦ Branding ✦ Redes sociales ✦ Fotografía ✦ Diseño web ✦ Email marketing ✦ Video ✦ </div></div>
 <main>
 <section class="lado" id="servicios"><h2>Servicios</h2><div class="tarjetas"><div><h3>Branding</h3></div><div><h3>Manejo de redes sociales</h3></div><div><h3>Fotografía de producto o servicio</h3></div><div><h3>Diseño web</h3></div><div><h3>Email marketing</h3></div><div><h3>Video promocional o corporativo</h3></div></div></section>
 <section class="lado" id="casos"><h2>Casos de Éxito</h2><p>Muy pronto compartiremos nuestros proyectos.</p></section>
@@ -120,6 +151,65 @@ formulario.addEventListener('submit', async (e) => {
     boton.disabled = false;
   }
 });
+</script>
+<script>
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const barra = document.body.appendChild(Object.assign(document.createElement('div'), {className:'barra'}));
+  addEventListener('scroll', () => barra.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`, {passive:true});
+  if (quieto) return;
+
+  // Título letra por letra: crece al acercar el mouse o el dedo
+  const h1 = document.querySelector('h1');
+  h1.setAttribute('aria-label', 'D’Rocha Creativa');
+  const separar = t => [...t].map(c => `<span class="letra" aria-hidden="true">${c}</span>`).join('');
+  h1.innerHTML = `<div>${separar('D’Rocha')}</div><div>${separar('Creativa')}</div>`;
+  const letras = [...h1.querySelectorAll('.letra')];
+  const agrandar = (x, y) => letras.forEach(l => {
+    const r = l.getBoundingClientRect();
+    const f = Math.max(0, 1 - Math.hypot(x - r.x - r.width / 2, y - r.y - r.height / 2) / 140);
+    l.style.transform = `scale(${1 + f * .45}) translateY(${-f * 8}px)`;
+    l.style.color = f > .25 ? '#ae10d8' : '';
+  });
+  let i = 0;
+  const ola = setInterval(() => {
+    const r = letras[i].getBoundingClientRect();
+    agrandar(r.x + r.width / 2, r.y + r.height / 2);
+    if (++i === letras.length) { clearInterval(ola); setTimeout(() => agrandar(-999, -999), 200); }
+  }, 80);
+
+  const cursor = document.body.appendChild(Object.assign(document.createElement('div'), {className:'cursor'}));
+  addEventListener('pointermove', e => {
+    clearInterval(ola);
+    agrandar(e.clientX, e.clientY);
+    if (e.pointerType !== 'mouse') return;
+    cursor.style.opacity = 1;
+    cursor.animate({transform:`translate(${e.clientX}px,${e.clientY}px)`}, {duration:250, fill:'forwards'});
+    cursor.classList.toggle('activo', !!e.target.closest('a,button'));
+  });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') agrandar(-999, -999); });
+  addEventListener('pointercancel', () => agrandar(-999, -999));
+
+  // Aparición al bajar
+  const ver = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('oculto'); ver.unobserve(e.target); }
+  }));
+  document.querySelectorAll('main h2, .tarjetas div, main section > p, form').forEach((el, n) => {
+    el.classList.add('oculto', 'ver');
+    el.style.transitionDelay = (n % 4) * .08 + 's';
+    ver.observe(el);
+  });
+
+  // Tarjetas en 3D
+  document.querySelectorAll('.tarjetas div').forEach(t => {
+    t.addEventListener('pointermove', e => {
+      const r = t.getBoundingClientRect();
+      t.style.transitionDelay = '0s';
+      t.style.transform = `perspective(600px) rotateY(${((e.clientX - r.x) / r.width - .5) * 16}deg) rotateX(${(.5 - (e.clientY - r.y) / r.height) * 16}deg) scale(1.05)`;
+    });
+    t.addEventListener('pointerleave', () => t.style.transform = '');
+  });
+})();
 </script>
 </body>
 </html>
