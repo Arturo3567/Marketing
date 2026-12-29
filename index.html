@@ -27,7 +27,6 @@ h1{font-size:clamp(3rem,7.5vw,6.2rem);line-height:1;text-transform:uppercase;mar
 h1 span{display:block;width:max-content;background:linear-gradient(90deg,var(--naranja) 55%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lema{font-weight:600;font-size:1.2rem;text-transform:uppercase}
 .hero p+p,.pie,section p{color:var(--suave)}
-.hero img{width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
 .pie{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1.2rem;border-top:1px solid var(--linea)}
 section{padding-block:4.5rem;border-bottom:1px solid var(--linea)}
 h2{font-size:2rem;margin-bottom:1.5rem}
@@ -89,6 +88,8 @@ section{padding-block:3rem}
 .boton{justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cursor{display:none}}
+.hero .logo{width:min(22rem,80%);height:auto;justify-self:center;padding:0}
+@media(max-width:800px){.hero .logo{width:min(12rem,52vw)}}
 </style>
 </head>
 <body>
